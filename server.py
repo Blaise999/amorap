@@ -1,4 +1,8 @@
 """AMORAP direct reservations. Python 3.10+; Supabase PostgreSQL backend."""
+import utils.session
+import utils.net
+import utils.clients
+import utils.http_session
 import os, sys, json, secrets, hashlib, hmac, mimetypes, re, time, base64, threading, traceback
 from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
@@ -9,6 +13,11 @@ from http.cookies import SimpleCookie, CookieError
 import psycopg
 from psycopg.rows import dict_row
 from dotenv import load_dotenv
+
+import helpers.date_helper
+import helpers.file_helper
+import helpers.string_helper
+import helpers.validation_helper
 ROOT=Path(__file__).resolve().parent; PUBLIC=ROOT/'public'
 load_dotenv(ROOT/'.env')
 DATABASE_URL=os.environ.get('AMORAP_DATABASE_URL',''); USER=os.environ.get('AMORA_ADMIN_USER','admin'); PASSWORD=os.environ.get('AMORA_ADMIN_PASSWORD',''); SECURE=os.environ.get('AMORA_SECURE_COOKIE','0')=='1'
